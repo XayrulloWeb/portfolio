@@ -1,96 +1,121 @@
 :root {
-    --bg-color: #000;
-    --primary-color: #000;
-    --secondary-color: #fff;
-    --text-color: #fff;
-    --text-color-2: #fff;
-    --text-color-3: rgb(204, 0, 0);
-    --overlay-color: rgb(12 12 12 / 63%);
+    --bg-color: #050505;
+    --primary-color: #050505;
+    /* Deep Black */
+    --accent-color: #ffffff;
+    /* White Text */
+    --secondary-color: #1a1a1a;
+    --text-color: #ffffff;
+    --text-color-secondary: rgba(255, 255, 255, 0.6);
+    --overlay-color: rgba(5, 5, 5, 0.95);
+    --cursor-color: #fff;
+
+    /* Vibrant Accents */
+    --neon-blue: #00f3ff;
+    --neon-purple: #bc13fe;
+    --neon-gold: #ffd700;
+    --gradient-main: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+    --gradient-glow: linear-gradient(135deg, rgba(0, 243, 255, 0.2) 0%, rgba(188, 19, 254, 0.2) 100%);
 }
 
 [data-theme="light"] {
+    /* For 'Masterpiece' mode, we might want to enforce Dark Mode or provide a very high-contrast Light mode. 
+       For now, keeping light mode mapped but focusing on the Dark/Masterpiece experience. */
     --bg-color: #ffffff;
     --primary-color: #ffffff;
-    --secondary-color: #000;
-    --text-color: #000;
-    --text-color-2: #000;
-    --text-color-3: rgb(204, 0, 0);
-    --overlay-color: rgb(255 255 255 / 70%);
+    --accent-color: #000000;
+    --secondary-color: #f0f0f0;
+    --text-color: #000000;
+    --text-color-secondary: rgba(0, 0, 0, 0.6);
+    --overlay-color: rgba(255, 255, 255, 0.95);
+    --cursor-color: #000;
 }
 
 html,
 body {
     height: 100%;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 0%, #1a2a6c 0%, #020b1f 60%);
+    background-attachment: fixed;
+    color: var(--text-color);
 }
 
 body {
     margin: 0;
-    height: 100%;
     overflow-x: hidden;
-    overflow-y: visible;
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    overflow-y: overlay;
+    /* Better scrollbar behavior */
     font-family: 'Raleway', sans-serif;
+    /* Fallback/Body font */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    padding-top: 60px;
-    border-left: 10px solid var(--primary-color);
-    border-right: 10px solid var(--primary-color);
+    /* Removed padding-top: 60px; to allow full immersion */
+    /* Removed borders for a cleaner look */
 }
 
-ul {
-    list-style: none;
-}
-
+/* Typography Overhaul */
 h1,
 h2,
 h3,
 h4,
 h5,
-h6 {
-    font-family: Marcellus;
+h6,
+.display-text {
+    font-family: 'Marcellus', serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
 }
 
-a,
-a:hover {
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
     color: var(--text-color);
+    transition: color 0.3s ease;
 }
 
-p {
-    word-break: break-word;
-    hyphens: auto;
+a:hover {
+    color: var(--text-color-secondary);
 }
 
+/* Utility */
 .ovhidden {
-    overflow: hidden;
+    overflow: hidden !important;
 }
 
-.text_2,
-.text_2:hover {
-    color: var(--text-color-2);
+/* Custom Scrollbar for Chrome/Safari/Edge */
+::-webkit-scrollbar {
+    width: 6px;
 }
 
-code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
 }
 
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Cursor Customization - ensuring visibility */
 .cursor__dot div {
     z-index: 999999 !important;
 }
 
-.cursor__dot div:last-child {
-    background-color: var(--text-color-3) !important;
-}
-
 .cursor__dot div:first-child {
-    filter: invert(1);
-    background-color: var(--overlay-color) !important;
+    background-color: var(--cursor-color) !important;
+    mix-blend-mode: difference;
 }
 
-.color_pr {
-    color: var(--primary-color) !important;
-}
-
-.color_sec {
-    color: var(--secondary-color);
+.cursor__dot div:last-child {
+    background-color: var(--cursor-color) !important;
+    opacity: 0.5;
 }

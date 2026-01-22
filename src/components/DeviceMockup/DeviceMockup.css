@@ -1,0 +1,108 @@
+.device-mockup {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Laptop Frame */
+.device-mockup.laptop .device-frame {
+    background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+    border-radius: 16px 16px 0 0;
+    padding: 20px 20px 15px;
+    box-shadow:
+        0 -2px 10px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.device-mockup.laptop .device-screen {
+    background: #000;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 16 / 10;
+}
+
+.device-mockup.laptop .device-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.device-mockup.laptop .device-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+.device-mockup.laptop .device-base {
+    background: linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 50%, #1a1a1a 100%);
+    height: 18px;
+    border-radius: 0 0 6px 6px;
+    position: relative;
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.device-mockup.laptop .device-base::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 6px;
+    background: linear-gradient(180deg, #444 0%, #333 100%);
+    border-radius: 3px;
+}
+
+/* Mobile Frame */
+.device-mockup.mobile {
+    max-width: 320px;
+}
+
+.device-mockup.mobile .device-frame {
+    background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+    border-radius: 36px;
+    padding: 12px;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.device-mockup.mobile .device-screen {
+    background: #000;
+    border-radius: 28px;
+    overflow: hidden;
+    aspect-ratio: 9 / 19.5;
+}
+
+.device-mockup.mobile .device-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.device-mockup.mobile .device-base {
+    display: none;
+}
+
+/* Hover Effect */
+.device-mockup:hover .device-screen img {
+    transform: scale(1.02);
+    transition: transform 0.5s ease;
+}
+
+.device-mockup .device-screen img {
+    transition: transform 0.5s ease;
+}

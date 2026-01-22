@@ -17,15 +17,16 @@
 .menu__button svg {
     width: 2em;
     height: 2em;
-    fill: var(--text-color-2);
-    color: var(--text-color-2);
+    fill: var(--text-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
 }
+
 
 .nav_ac {
     padding: 5px 15px;
     margin: 0;
     border: unset;
-    background: var(--primary-color);
     font-size: 1.25rem;
     font-family: Marcellus;
     color: var(--text-color-2);
@@ -36,7 +37,8 @@
 }
 
 .nav_ac:hover {
-    color: var(--text-color-2);
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
 }
 
 .br-top,
@@ -165,6 +167,7 @@
     .menu__container {
         margin-left: 33.3333%;
     }
+
     .the_menu {
         padding-top: 10vh;
         padding-bottom: 10vh;
@@ -207,32 +210,38 @@
 }
 
 @media(max-width: 992px) {
-    .intro_sec{
+    .intro_sec {
         display: flex !important;
         flex-direction: column;
         align-items: center;
     }
-    .text_home{
+
+    .text_home {
         text-align: center;
 
     }
-    .home::before{
+
+    .home::before {
         display: none;
     }
 }
+
 @media(max-width: 600px) {
-    .card{
+    .card {
         width: 300px !important;
         height: 300px !important;
     }
-    .stack-container{
+
+    .stack-container {
         width: 300px !important;
         height: 300px !important;
     }
-    .menu_item{
+
+    .menu_item {
         text-align: center;
     }
-    .site__navigation{
+
+    .site__navigation {
         background: #000;
         opacity: 2;
         z-index: 99;

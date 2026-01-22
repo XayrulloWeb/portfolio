@@ -1,100 +1,324 @@
-.sec_sp {
-    margin-bottom: calc(3rem + 5.128vw)
+.about-company-page {
+    background: var(--bg-color);
+    color: #fff;
+    overflow-x: hidden;
+    padding-bottom: 100px;
 }
 
-.table td,
-.table th {
-    color: var(--text-color);
+/* Hero Section */
+.about-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8%;
+    text-align: center;
 }
 
-.t_border {
-    border-color: var(--text-color) !important;
+.hero-content {
+    max-width: 1000px;
 }
 
-.progress-title {
-    font-size: 16px;
-    font-weight: 700;
-    margin: 15px 0 20px;
-    font-family: 'Raleway';
+.about-main-title {
+    font-family: 'Marcellus', serif;
+    font-size: clamp(6rem, 15vw, 12rem);
+    margin: 0 0 2rem 0;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    font-weight: 900;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(188, 19, 254, 0.3));
 }
 
-.progress {
-    height: 5px;
-    background: var(--secondary);
-    border-radius: 0;
-    box-shadow: none;
-    margin-bottom: 30px;
-    overflow: visible;
+.about-tagline {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 800px;
+    margin: 0 auto;
 }
 
-.progress .progress-bar {
+/* Mission & Vision Section */
+.mission-vision-section {
+    padding: 120px 8%;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+.mission-vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.mission-block,
+.vision-block {
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     position: relative;
-    background: var(--text-color);
-    animation: animate-positive 2s;
-    overflow: visible;
-    opacity: 0.9;
 }
 
-.progress .progress-value {
+.mission-block::before,
+.vision-block::before {
+    content: '';
     position: absolute;
-    top: -30px;
-    right: 8px;
-    font-size: 17px;
-    font-weight: bold;
-    font-style: italic;
-    color: var(--text-color);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gradient-main);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
 }
 
-@-webkit-keyframes animate-positive {
-    0% {
-        width: 0%;
-    }
+.mission-block:hover::before,
+.vision-block:hover::before {
+    transform: scaleX(1);
 }
 
-@keyframes animate-positive {
-    0% {
-        width: 0%;
-    }
+.mission-block:hover,
+.vision-block:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+
+.mission-block h3,
+.vision-block h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1.5rem;
+}
+
+.mission-block p,
+.vision-block p {
+    font-family: 'Marcellus', serif;
+    font-size: 1.8rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Values Section */
+.values-section {
+    padding: 120px 8%;
 }
 
 .section-title {
-    font-size: 45px;
+    font-family: 'Marcellus', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    text-align: center;
+    margin-bottom: 5rem;
+    color: rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
 }
 
-.service__title {
-    padding: 8px 0;
-    border-bottom: solid 2px var(--secondary-color);
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-.service-section .service-category-title {
-    padding-bottom: 4px;
+.value-card {
+    padding: 3rem 2.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(5px);
+    z-index: 2;
 }
 
+.value-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-10px);
+}
 
-/*! CSS Used keyframes */
+.value-number {
+    font-family: 'Marcellus', serif;
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.05);
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-weight: 900;
+}
 
-@-webkit-keyframes fadeInUp {
-    0% {
-        opacity: 0;
-        -webkit-transform: translate3d(0, 100%, 0);
-        transform: translate3d(0, 100%, 0);
+.value-card h3 {
+    font-family: 'Marcellus', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.value-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+}
+
+/* Achievements Section */
+.achievements-section {
+    padding: 120px 8%;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.achievement-item {
+    text-align: center;
+}
+
+.achievement-number {
+    font-family: 'Marcellus', serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.5) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+}
+
+.achievement-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Services Section */
+.services-section {
+    padding: 120px 8%;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.service-card {
+    padding: 3.5rem 2.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.03) 50%, transparent 100%);
+    transition: left 0.6s ease;
+}
+
+.service-card:hover::before {
+    left: 100%;
+}
+
+.service-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-8px);
+}
+
+.service-index {
+    font-family: 'Marcellus', serif;
+    font-size: 5rem;
+    color: rgba(255, 255, 255, 0.06);
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    transition: all 0.5s ease;
+    font-weight: 900;
+}
+
+.service-card:hover .service-index {
+    color: rgba(255, 255, 255, 0.12);
+    transform: scale(1.1);
+}
+
+.service-card h3 {
+    font-family: 'Marcellus', serif;
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.service-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .mission-vision-grid {
+        grid-template-columns: 1fr;
     }
-    to {
-        opacity: 1;
-        -webkit-transform: translateZ(0);
-        transform: translateZ(0);
+
+    .values-grid,
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@keyframes fadeInUp {
-    0% {
-        opacity: 0;
-        -webkit-transform: translate3d(0, 100%, 0);
-        transform: translate3d(0, 100%, 0);
+@media (max-width: 600px) {
+
+    .about-hero,
+    .mission-vision-section,
+    .values-section,
+    .achievements-section,
+    .services-section {
+        padding-left: 5%;
+        padding-right: 5%;
     }
-    to {
-        opacity: 1;
-        -webkit-transform: translateZ(0);
-        transform: translateZ(0);
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
     }
 }

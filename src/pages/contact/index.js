@@ -1,16 +1,12 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef, Suspense } from "react";
 import * as emailjs from "emailjs-com";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import { meta } from "../../content_option";
-import Loader from '../../components/Loader';
-import { Container, Row, Col, Alert } from "react-bootstrap";
-import { contactConfig } from "../../content_option";
-import Orb from "../../back/Orb/Orb";
+import { meta, contactConfig } from "../../content_option";
+import { motion } from "framer-motion";
+import Spline from '@splinetool/react-spline';
 
 export const ContactUs = () => {
-  const alertRef = useRef(null);
-
   const [formData, setFormdata] = useState({
     email: "",
     name: "",
@@ -20,6 +16,8 @@ export const ContactUs = () => {
     alertmessage: "",
     variant: "",
   });
+
+  const [focusedField, setFocusedField] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -40,29 +38,26 @@ export const ContactUs = () => {
         contactConfig.YOUR_USER_ID
       )
       .then(
-        (result) => {
-          console.log(result.text);
+        () => {
           setFormdata({
             email: "",
             name: "",
             message: "",
             loading: false,
-            alertmessage: "SUCCESS! Thank you for your message",
+            alertmessage: "Message sent!",
             variant: "success",
             show: true,
           });
-          alertRef.current?.scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => setFormdata(prev => ({ ...prev, show: false })), 3000);
         },
         (error) => {
-          console.log(error.text);
           setFormdata((prev) => ({
             ...prev,
             loading: false,
-            alertmessage: `Failed to send! ${error.text}`,
-            variant: "danger",
+            alertmessage: "Failed to send",
+            variant: "error",
             show: true,
           }));
-          alertRef.current?.scrollIntoView({ behavior: "smooth" });
         }
       );
   };
@@ -74,152 +69,170 @@ export const ContactUs = () => {
     });
   };
 
-  const [isLoading, setIsLoading] = useState(true);
-  // const [pageData, setPageData] = useState(null); // Для хранения данных
-
-  useEffect(() => {
-    setIsLoading(true); // Устанавливаем в true при монтировании
-    console.log("Home page loading started...");
-
-    // Имитация загрузки данных
-    const timerId = setTimeout(() => {
-      console.log("Home page data loaded (simulated).");
-      // setPageData({ title: "Добро пожаловать!" }); // Устанавливаем данные (если нужно)
-      setIsLoading(false); // Убираем лоадер
-    }, 3000); // Задержка 1.5 секунды
-
-    // Функция очистки для предотвращения утечек памяти, если компонент размонтируется раньше
-    return () => clearTimeout(timerId);
-
-  }, []); // Пустой массив зависимостей - запускается один раз при монтировании
-
-  // Если идет загрузка, показываем лоадер
-  if (isLoading) {
-    return <Loader />;
-  }
-
-
   return (
     <HelmetProvider>
-      {/* Фон с анимацией */}
-      <div
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100vw",
-          height: "100vh",
-          zIndex: -1,
-          pointerEvents: "none",
-        }}
-      >
-     <Orb
-    hoverIntensity={2}
-    rotateOnHover={true}
-    hue={242}
-    forceHoverState={true}
-  />
-      </div>
-
-      <Container>
+      <div className="masterpiece-contact">
         <Helmet>
           <meta charSet="utf-8" />
-          <title>{meta.title} | Contact</title>
+          <title>Contact | {meta.title}</title>
           <meta name="description" content={meta.description} />
         </Helmet>
 
-        <Row className="mb-5 mt-3 pt-md-3">
-          <Col lg="8">
-            <h1 className="display-4 mb-4">Contact Me</h1>
-            <hr className="t_border my-4 ml-0 text-left" />
-          </Col>
-        </Row>
+        {/* Alert Notification */}
+        {formData.show && (
+          <motion.div
+            className={`toast-notification ${formData.variant}`}
+            initial={{ y: -100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -100, opacity: 0 }}
+          >
+            {formData.alertmessage}
+          </motion.div>
+        )}
 
-        <Row className="sec_sp">
-          <Col lg="12" ref={alertRef}>
-            <Alert
-              variant={formData.variant}
-              className={`rounded-0 co_alert ${
-                formData.show ? "d-block" : "d-none"
-              }`}
-              dismissible
-              onClose={() => setFormdata({ ...formData, show: false })}
+        <div className="contact-wrapper">
+          {/* Left Side - Big Typography */}
+          <motion.div
+            className="contact-left"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="contact-hero-text">
+              <motion.h1
+                className="hero-line"
+                initial={{ y: 100, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.2, duration: 0.8 }}
+              >
+                LET'S
+              </motion.h1>
+              <motion.h1
+                className="hero-line"
+                initial={{ y: 100, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.3, duration: 0.8 }}
+              >
+                CREATE
+              </motion.h1>
+              <motion.h1
+                className="hero-line gradient-text"
+                initial={{ y: 100, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+              >
+                TOGETHER
+              </motion.h1>
+            </div>
+
+            <motion.div
+              className="contact-details"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
             >
-              <p className="my-0">{formData.alertmessage}</p>
-            </Alert>
-          </Col>
-
-          <Col lg="5" className="mb-5">
-            <h3 className="color_sec py-4">Get in touch</h3>
-            <address>
-              <strong>Email:</strong>{" "}
-              <a href={`mailto:${contactConfig.YOUR_EMAIL}`}>
-                {contactConfig.YOUR_EMAIL}
-              </a>
-              <br />
-              <br />
+              <div className="detail-item">
+                <span className="detail-label">Email</span>
+                <a href={`mailto:${contactConfig.YOUR_EMAIL}`}>
+                  {contactConfig.YOUR_EMAIL}
+                </a>
+              </div>
               {contactConfig.YOUR_FONE && (
-                <p>
-                  <strong>Phone:</strong> {contactConfig.YOUR_FONE}
-                </p>
+                <div className="detail-item">
+                  <span className="detail-label">Phone</span>
+                  <span>{contactConfig.YOUR_FONE}</span>
+                </div>
               )}
-            </address>
-            <p>{contactConfig.description}</p>
-          </Col>
+              <div className="detail-item">
+                <span className="detail-label">Based in</span>
+                <span>Tashkent, UZ</span>
+              </div>
+            </motion.div>
 
-          <Col lg="7" className="d-flex align-items-center">
-            <form onSubmit={handleSubmit} className="contact__form w-100">
-              <Row>
-                <Col lg="6" className="form-group">
+            {/* 3D Robot - Bottom of Left Column */}
+            <motion.div
+              className="contact-3d-wrapper"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1, duration: 0.8 }}
+            >
+              <Suspense fallback={null}>
+                <Spline scene="https://prod.spline.design/gmZkpTHu1GCVOp9F/scene.splinecode" />
+              </Suspense>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Side - Form */}
+          <motion.div
+            className="contact-right"
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+          >
+            <form onSubmit={handleSubmit} className="masterpiece-form">
+              <div className="form-fields">
+                <div className="field-wrapper">
                   <input
-                    className="form-control"
-                    id="name"
-                    name="name"
-                    placeholder="Name"
-                    value={formData.name}
                     type="text"
-                    required
+                    name="name"
+                    value={formData.name}
                     onChange={handleChange}
-                  />
-                </Col>
-                <Col lg="6" className="form-group">
-                  <input
-                    className="form-control rounded-0"
-                    id="email"
-                    name="email"
-                    placeholder="Email"
-                    type="email"
-                    value={formData.email}
+                    onFocus={() => setFocusedField('name')}
+                    onBlur={() => setFocusedField(null)}
                     required
-                    onChange={handleChange}
+                    className={focusedField === 'name' || formData.name ? 'has-value' : ''}
                   />
-                </Col>
-              </Row>
-              <textarea
-                className="form-control rounded-0"
-                id="message"
-                name="message"
-                placeholder="Message"
-                rows="5"
-                value={formData.message}
-                onChange={handleChange}
-                required
-              ></textarea>
-              <br />
-              <Row>
-                <Col lg="12" className="form-group">
-                  <button className="btn ac_btn" type="submit">
-                    {formData.loading ? "Sending..." : "Send"}
-                  </button>
-                </Col>
-              </Row>
-            </form>
-          </Col>
-        </Row>
-      </Container>
+                  <label>Your Name</label>
+                  <div className="field-line"></div>
+                </div>
 
-      {/* Лоадер при отправке */}
-      <div className={formData.loading ? "loading-bar" : "d-none"}></div>
+                <div className="field-wrapper">
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    onFocus={() => setFocusedField('email')}
+                    onBlur={() => setFocusedField(null)}
+                    required
+                    className={focusedField === 'email' || formData.email ? 'has-value' : ''}
+                  />
+                  <label>Email Address</label>
+                  <div className="field-line"></div>
+                </div>
+
+                <div className="field-wrapper">
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    onFocus={() => setFocusedField('message')}
+                    onBlur={() => setFocusedField(null)}
+                    required
+                    rows="1"
+                    className={focusedField === 'message' || formData.message ? 'has-value' : ''}
+                  />
+                  <label>Your Message</label>
+                  <div className="field-line"></div>
+                </div>
+              </div>
+
+              <motion.button
+                type="submit"
+                className="send-button"
+                disabled={formData.loading}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <span className="button-text">
+                  {formData.loading ? 'Sending...' : 'Send Message'}
+                </span>
+                <span className="button-icon">→</span>
+              </motion.button>
+            </form>
+          </motion.div>
+        </div>
+      </div>
     </HelmetProvider>
   );
 };

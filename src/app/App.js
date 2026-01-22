@@ -1,5 +1,5 @@
 // App.js
-import React, { useEffect } from "react"; // Keep useEffect for ScrollToTop
+import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import {
   BrowserRouter as Router,
@@ -9,18 +9,16 @@ import withRouter from "../hooks/withRouter"; // Keep if ScrollToTop needs it
 import AppRoutes from "./routes";             // Your routing component
 import Headermain from "../header";
 import AnimatedCursor from "../hooks/AnimatedCursor";
-// Removed AnimatePresence from framer-motion if it was here for global loading
-// Loader component is not directly used here anymore
-import "./App.css"; // Ensure CSS for transitions is here or imported
+import Loader from "../components/Loader";
+import { AnimatePresence } from "framer-motion";
+import "./App.css";
 
-// Компонент для скроллинга вверх
 function _ScrollToTop(props) {
   const { pathname } = useLocation();
   useEffect(() => {
-    // Added a small delay consistent with previous advice
     const timer = setTimeout(() => {
-        window.scrollTo(0, 0);
-    }, 100); // Adjust if needed based on your transition times
+      window.scrollTo(0, 0);
+    }, 100);
     return () => clearTimeout(timer);
   }, [pathname]);
   return props.children;
@@ -29,13 +27,10 @@ function _ScrollToTop(props) {
 const ScrollToTop = withRouter(_ScrollToTop);
 
 export default function App() {
-  // REMOVED: Global loading state and related useEffect
-  // const [loading, setLoading] = useState(true);
-  // useEffect(() => { ... setLoading(false) ... }, []);
+  const [loading, setLoading] = useState(true);
 
   return (
     <Router basename={process.env.PUBLIC_URL}>
-      {/* Анимация курсора */}
       <div className="cursor__dot">
         <AnimatedCursor
           innerSize={15}
@@ -47,12 +42,18 @@ export default function App() {
         />
       </div>
 
-      <ScrollToTop>
-        <Headermain />
-        {/* AppRoutes now handles the switching and transitions */}
-        {/* No conditional rendering based on global loading here */}
-        <AppRoutes />
-      </ScrollToTop>
+      <AnimatePresence mode="wait">
+        {loading ? (
+          <Loader key="loader" onComplete={() => setLoading(false)} />
+        ) : (
+          <div key="content"> {/* Content wrapper */}
+            <ScrollToTop>
+              <Headermain />
+              <AppRoutes />
+            </ScrollToTop>
+          </div>
+        )}
+      </AnimatePresence>
     </Router>
   );
 }

@@ -1,11 +1,13 @@
-// routes.js (or AppRoutes.js) - Minor cleanup/comments added
 import React from "react";
-import { Route, Routes, useLocation } from "react-router-dom"; // useLocation can be imported directly
-import withRouter from "../hooks/withRouter" // Keep if needed by specific pages or legacy reasons
+import { Route, Routes, useLocation } from "react-router-dom";
+import withRouter from "../hooks/withRouter"
 import { Home } from "../pages/home";
 import { Portfolio } from "../pages/portfolio";
 import { ContactUs } from "../pages/contact";
 import { About } from "../pages/about";
+import { Team } from "../pages/team";
+import { TeamDetail } from "../pages/team/TeamDetail";
+import { ProjectDetail } from "../pages/portfolio/ProjectDetail";
 import { Socialicons } from "../components/socialicons";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 
@@ -31,14 +33,17 @@ const AnimatedRoutesInternal = () => {
         {/* The Routes component itself doesn't animate, it just renders the matching route */}
         {/* CSSTransition animates the element rendered by the matched Route */}
         <Routes location={location}>
-            {/* These page components (Home, About...) are now expected
+          {/* These page components (Home, About...) are now expected
                 to manage their own loading state and render <Loader />
                 or their content */}
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/contact" element={<ContactUs />} />
-            <Route path="*" element={<Home />} /> {/* Or a proper 404 */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/team" element={<Team />} />
+          <Route path="/team/:id" element={<TeamDetail />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio/:slug" element={<ProjectDetail />} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="*" element={<Home />} /> {/* Or a proper 404 */}
         </Routes>
       </CSSTransition>
     </TransitionGroup>
@@ -48,9 +53,8 @@ const AnimatedRoutesInternal = () => {
 // Exported component
 function AppRoutes() {
   return (
-    <div className="s_c"> {/* Your container class */}
+    <div className="s_c">
       <AnimatedRoutesInternal />
-      <Socialicons /> {/* Rendered outside the transition group */}
     </div>
   );
 }
