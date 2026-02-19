@@ -1,6 +1,6 @@
 .team-page {
     min-height: 100vh;
-    background: var(--bg-color);
+    background: transparent;
     color: #fff;
     padding-bottom: 100px;
 }
@@ -116,7 +116,7 @@
 
 .compact-info {
     padding: 2rem;
-    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 1) 100%);
+    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.5) 0%, rgba(5, 5, 5, 0.8) 100%);
 }
 
 .member-name {
@@ -139,7 +139,7 @@
    ========================================= */
 .team-detail-page {
     min-height: 100vh;
-    background: var(--bg-color);
+    background: transparent;
     color: #fff;
     padding-top: 100px;
     padding-bottom: 100px;

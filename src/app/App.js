@@ -11,6 +11,7 @@ import Headermain from "../header";
 import AnimatedCursor from "../hooks/AnimatedCursor";
 import Loader from "../components/Loader";
 import { AnimatePresence } from "framer-motion";
+import Aurora from "../back/Aurora/Aurora";
 import "./App.css";
 
 function _ScrollToTop(props) {
@@ -38,7 +39,7 @@ export default function App() {
           color="255, 255 ,255"
           outerAlpha={0.4}
           innerScale={0.7}
-          outerScale={5}
+          outerScale={2.5}
         />
       </div>
 
@@ -46,9 +47,12 @@ export default function App() {
         {loading ? (
           <Loader key="loader" onComplete={() => setLoading(false)} />
         ) : (
-          <div key="content"> {/* Content wrapper */}
+          <div key="content" className="app-content-wrapper">
             <ScrollToTop>
               <Headermain />
+              <div className="global-aurora-container">
+                <Aurora colorStops={["#00d8ff", "#7cff67", "#00d8ff"]} amplitude={1.0} />
+              </div>
               <AppRoutes />
             </ScrollToTop>
           </div>

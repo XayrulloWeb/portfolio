@@ -76,7 +76,7 @@ const Headermain = () => {
                 left: 0,
                 width: '100%',
                 height: '100vh',
-                background: 'var(--bg-color)',
+                background: '#050505',
                 zIndex: 1000,
                 display: 'flex',
                 flexDirection: 'column',

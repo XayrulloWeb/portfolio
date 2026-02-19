@@ -5,26 +5,19 @@
 
 .intro_sec {
     position: relative;
-    background: #000;
+    background: transparent;
 }
 
-/* Spline 3D Background - NORMAL SIZE */
+/* Spline 3D Background - Middle layer */
 .spline-background {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
+    z-index: 2;
     opacity: 0;
-    transition: opacity 0.8s ease;
-    /* GPU Acceleration */
-    will-change: transform, opacity;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    -webkit-perspective: 1000;
-    perspective: 1000;
+    transition: opacity 1.5s ease;
 }
 
 .spline-background.loaded {
@@ -34,23 +27,15 @@
 .spline-background canvas {
     width: 100% !important;
     height: 100% !important;
-    transform: scale(1.0) translateZ(0);
-    /* Smooth rendering */
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
 }
 
 .spline-loader {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255, 255, 255, 0.3);
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    color: rgba(255, 255, 255, 0.5);
 }
 
 /* Hero Content - BOTTOM */
@@ -89,15 +74,9 @@
 }
 
 @media (max-width: 768px) {
-    .spline-background {
-        top: -10%;
-        left: -10%;
-        width: 120%;
-        height: 120%;
-    }
-
-    .spline-background canvas {
-        transform: scale(1.2) translateZ(0);
+    .aurora-background {
+        width: 100%;
+        height: 100%;
     }
 
     .hero-content {
@@ -107,7 +86,7 @@
 
 /* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
-    .spline-background {
+    .aurora-background {
         display: none;
     }
 }

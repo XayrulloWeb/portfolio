@@ -21,9 +21,8 @@ export const Home = () => {
           <meta name="description" content={meta.description} />
         </Helmet>
 
-        <div className="intro_sec d-flex align-items-end justify-content-center w-100 vh-100 position-relative overflow-hidden">
-
-          {/* Spline 3D Background - Optimized */}
+        <div className="intro_sec d-flex align-items-end justify-content-center w-100 vh-100 position-relative">
+          {/* Layer 2: Spline 3D Model (Layer 1 is now Global Aurora) */}
           <div className={`spline-background ${splineLoaded ? 'loaded' : ''}`}>
             <Suspense fallback={<div className="spline-loader">Loading 3D...</div>}>
               <Spline

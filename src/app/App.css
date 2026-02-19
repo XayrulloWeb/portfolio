@@ -31,6 +31,7 @@
 }
 
 @media (min-width: 1400px) {
+
     .container,
     .container-lg,
     .container-md,
@@ -39,4 +40,21 @@
     .container-xxl {
         max-width: 1140px;
     }
+}
+
+.global-aurora-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background: #000;
+    /* Set a dark base for the aurora */
+}
+
+.app-content-wrapper {
+    position: relative;
+    z-index: 1;
 }

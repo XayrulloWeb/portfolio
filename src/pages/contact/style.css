@@ -1,6 +1,6 @@
 .masterpiece-contact {
     min-height: 100vh;
-    background: var(--bg-color);
+    background: transparent;
     position: relative;
     overflow: hidden;
 }
