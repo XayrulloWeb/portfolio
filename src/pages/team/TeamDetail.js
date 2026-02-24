@@ -77,6 +77,24 @@ export const TeamDetail = () => {
                                     </div>
                                 </div>
 
+                                {member.portfolioProjects && (
+                                    <div className="detail-section">
+                                        <h3>Portfolio Projects</h3>
+                                        <div className="detail-skills">
+                                            {member.portfolioProjects.map((proj, i) => (
+                                                <Link
+                                                    to={`/portfolio`}
+                                                    key={i}
+                                                    className="detail-skill-tag project-highlight"
+                                                    style={{ textDecoration: 'none' }}
+                                                >
+                                                    {proj}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
                                 <div className="detail-section">
                                     <h3>Experience</h3>
                                     <div className="detail-timeline">

@@ -117,7 +117,8 @@ const team = [
         socials: {
             github: "https://github.com",
             linkedin: "https://linkedin.com"
-        }
+        },
+        portfolioProjects: ["Project Alpha", "Project Delta"]
     },
     {
         name: "Sarah Chen",
@@ -132,7 +133,8 @@ const team = [
         socials: {
             behance: "https://behance.net",
             linkedin: "https://linkedin.com"
-        }
+        },
+        portfolioProjects: ["Project Beta", "Project Gamma"]
     },
     {
         name: "Mike Rodriguez",
@@ -147,7 +149,8 @@ const team = [
         socials: {
             github: "https://github.com",
             linkedin: "https://linkedin.com"
-        }
+        },
+        portfolioProjects: ["Project Alpha", "Project Epsilon"]
     },
     {
         name: "Emma Watson",
@@ -162,7 +165,8 @@ const team = [
         socials: {
             linkedin: "https://linkedin.com",
             twitter: "https://twitter.com"
-        }
+        },
+        portfolioProjects: ["Project Gamma", "Project Delta"]
     }
 ];
 

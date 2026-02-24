@@ -59,25 +59,52 @@
 .project-list {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 1.5rem;
+    padding-top: 2rem;
 }
 
 .project-item {
     position: relative;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.project-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transform: skewX(-20deg);
+    transition: 0.7s;
+    pointer-events: none;
+}
+
+.project-item:hover::before {
+    left: 150%;
 }
 
 .project-item:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(0, 243, 255, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 243, 255, 0.1), 0 0 20px rgba(188, 19, 254, 0.1) inset;
+    transform: translateY(-5px);
 }
 
 .project-link {
     display: grid;
-    grid-template-columns: 60px 1fr 200px;
+    grid-template-columns: 80px 1fr auto;
     align-items: center;
-    gap: 3rem;
-    padding: 4rem 1rem;
+    gap: 2rem;
+    padding: 2.5rem 2rem;
     text-decoration: none;
     color: #fff;
     width: 100%;
@@ -86,50 +113,70 @@
 
 .project-number {
     font-family: 'Manrope', sans-serif;
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.25);
-    font-weight: 300;
-    transition: color 0.3s ease;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.2);
+    font-weight: 700;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .project-item:hover .project-number {
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--neon-blue, #00f3ff);
+    transform: scale(1.1);
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
 }
 
 .project-name {
     font-family: 'Marcellus', serif;
-    font-size: clamp(2.2rem, 3.5vw, 4rem);
+    font-size: clamp(1.8rem, 3vw, 3rem);
     line-height: 1.1;
     text-transform: uppercase;
-    letter-spacing: -0.01em;
-    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    background: linear-gradient(45deg, #fff, #b4b4b4);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .project-item:hover .project-name {
-    letter-spacing: 0.02em;
-    color: #fff;
+    letter-spacing: 3px;
+    background: linear-gradient(45deg, var(--neon-blue, #00f3ff), var(--neon-purple, #bc13fe));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+    transform: translateX(10px);
 }
 
 .project-cat {
     font-family: 'Manrope', sans-serif;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
     text-align: right;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.4);
     white-space: nowrap;
-    transition: color 0.3s ease;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .project-item:hover .project-cat {
-    color: rgba(255, 255, 255, 0.6);
+    color: #fff;
+    background: rgba(188, 19, 254, 0.15);
+    border-color: rgba(188, 19, 254, 0.4);
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+    transform: scale(1.05);
 }
 
 @media (max-width: 991px) {
     .project-link {
         grid-template-columns: 1fr;
-        padding: 2.5rem 0;
-        gap: 1rem;
+        padding: 2rem;
+        gap: 1.5rem;
     }
 
     .project-number {
@@ -138,7 +185,7 @@
 
     .project-cat {
         text-align: left;
-        opacity: 0.5;
+        width: max-content;
     }
 
     .portfolio-container {

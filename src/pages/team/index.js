@@ -36,6 +36,13 @@ export const Team = () => {
                                         <div className="compact-info">
                                             <h2 className="member-name">{member.name}</h2>
                                             <span className="member-role">{member.role}</span>
+                                            {member.portfolioProjects && (
+                                                <div className="member-projects">
+                                                    {member.portfolioProjects.map((proj, idx) => (
+                                                        <span key={idx} className="project-tag">{proj}</span>
+                                                    ))}
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
