@@ -51,11 +51,31 @@
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.02em;
-    color: #fff;
     text-transform: uppercase;
     margin: 0;
     font-family: 'Marcellus', serif;
-    text-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+
+    /* Modern text gradient */
+    background: linear-gradient(45deg, #fff 30%, #b4b4b4 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Initial shadow */
+    filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.8));
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    cursor: default;
+}
+
+.hero-title:hover {
+    background: linear-gradient(135deg, var(--neon-blue, #00f3ff) 0%, var(--neon-purple, #bc13fe) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 40px rgba(0, 243, 255, 0.4));
+    transform: scale(1.02);
+    letter-spacing: 0.05em;
 }
 
 .hero-subtitle {
