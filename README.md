@@ -1,21 +1,55 @@
+<div align="center">
 
-## 🌐 Socials:
-[![Bluesky](https://img.shields.io/badge/bluesky-0285FF?style=for-the-badge&logo=bluesky&logoColor=%23FFFFFF)](https://bsky.app/profile/Xayrullo) [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/xayrullo01_02) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:xayrulloweb@gmail.com) 
+# Developer Portfolio — React Edition
+**An earlier portfolio website with animated navigation, case studies and contact pages**
 
-# 💻 Tech Stack:
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7) ![jQuery](https://img.shields.io/badge/jquery-%230769AD.svg?style=for-the-badge&logo=jquery&logoColor=white) ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=for-the-badge&logo=SASS&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=XayrulloWeb&theme=dark&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=XayrulloWeb&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=XayrulloWeb&theme=dark&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+![React](https://img.shields.io/badge/React-18-20232A?logo=react&logoColor=61DAFB) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000) ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=XayrulloWeb&theme=radical&no-frame=false&no-bg=true&margin-w=4)
+</div>
 
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=XayrulloWeb&limit=5&theme=dark&combine_all_yearly_contributions=true)
+## Overview
 
----
-[![](https://visitcount.itsvg.in/api?id=XayrulloWeb&icon=0&color=0)](https://visitcount.itsvg.in)
+A React portfolio implementation featuring an animated landing page, about and team pages, project detail routes, visual effects and an email contact form. The project uses Create React App and React Router.
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+| Feature | Implementation |
+| --- | --- |
+| Navigation | React Router and page transitions |
+| Projects | Portfolio listing and detail views |
+| Team | Team listing and member pages |
+| Visuals | Motion, WebGL backgrounds and device showcases |
+| Contact | EmailJS-based message form |
+
+## Getting started
+
+```bash
+npm ci
+npm start
+```
+
+Open [localhost:3000](http://localhost:3000).
+
+| Command | Description |
+| --- | --- |
+| `npm run build` | Compile the application into `build/` |
+| `npm test` | Start the Create React App test runner |
+
+The repository also defines deployment scripts; they are not required for development. Review the target hosting configuration before running a deployment command.
+
+## Structure
+
+```text
+src/
+  app/         Application and route definitions
+  back/        Animated backgrounds
+  components/ Reusable interface components
+  hooks/       Shared UI hooks
+  pages/       Page-level views
+```
+
+See [route definitions](src/app/routes.js) and [site content configuration](src/content_option.js). The contact form depends on a configured EmailJS service. Verify your own service configuration and set up domain restrictions before using it; do not submit test messages to someone else's live inbox.
+
+## Author
+
+[XayrulloWeb](https://github.com/XayrulloWeb) · [Bluesky](https://bsky.app/profile/Xayrullo) · [Instagram](https://instagram.com/xayrullo01_02)
+
+See the repository's [LICENSE](LICENSE) for its existing license terms.
